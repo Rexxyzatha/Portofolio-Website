@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MAR Portfolio Icon">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#050a14" stroke="#1e3a5c" stroke-width="2.5" />
+    <!-- Geometric M with ascending analytics trend peak -->
+    <path
+        d="M15 47V24L31 37L48 18V47"
+        fill="none"
+        stroke="#f1f5f9"
+        stroke-width="6.2"
+        stroke-linecap="round"
+        stroke-linejoin="round" />
+    <!-- Crimson peak highlight -->
+    <circle cx="48" cy="18" r="5" fill="#d92648" />
+</svg>

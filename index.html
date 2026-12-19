@@ -4,301 +4,1037 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio Muhammad Athaillah Asy-syifa' - Business Analyst">
-    <title>MAR | Business Analyst Portfolio</title>
+    <meta name="description" content="Portofolio Muhammad Athaillah Asy-syifa' (MAR), Business Analyst dan mahasiswa Sistem Informasi Telkom University.">
+    <title>MAR | Portfolio 2026 - Muhammad Athaillah Asy-syifa'</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
 
-<body data-theme="dark">
-    <div class="ambient-bg">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+<body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
     <!-- Navigation -->
-    <header class="header">
-        <nav class="navbar container">
-            <a href="#home" class="logo">MAR</a>
-            <div class="nav-links">
-                <a href="#home" class="nav-item">Home</a>
-                <a href="#about" class="nav-item">About</a>
-                <a href="#experience" class="nav-item">Experience</a>
-                <a href="#projects" class="nav-item">Projects</a>
-                <a href="#contact" class="nav-item">Contact</a>
-                <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">
-                    <i class="fas fa-moon"></i>
-                </button>
-            </div>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </nav>
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#home" class="brand-mark" aria-label="MAR Beranda">
+                <span class="brand-monogram" aria-hidden="true">MAR</span>
+            </a>
+
+            <nav class="primary-nav" aria-label="Navigasi utama">
+                <ul class="nav-pill-list">
+                    <li><a href="#about" class="nav-pill-link">Profil</a></li>
+                    <li><a href="#skills" class="nav-pill-link">Skills</a></li>
+                    <li><a href="#experience" class="nav-pill-link">Pengalaman</a></li>
+                    <li><a href="#projects" class="nav-pill-link">Project</a></li>
+                    <li><a href="#contact" class="nav-pill-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menu-toggle"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-drawer">
+                <span class="menu-line" aria-hidden="true"></span>
+                <span class="menu-line" aria-hidden="true"></span>
+                <span class="menu-line" aria-hidden="true"></span>
+            </button>
+        </div>
     </header>
 
-    <main>
-        <!-- Home Section -->
-        <section id="home" class="hero container">
-            <div class="hero-content reveal">
-                <span class="greeting">Hello, I'm</span>
-                <h1 class="name">Muhammad Athaillah <span class="gradient-text">Asy-syifa'</span></h1>
-                <h2 class="role">Business Analyst</h2>
-                <p class="description">
-                    Menganalisis sistem bisnis secara strategis dan memadukan wawasan data untuk menghadirkan solusi
-                    digital modern yang inovatif.
-                </p>
-                <div class="hero-btns">
-                    <a href="#contact" class="btn btn-primary">Let's Connect</a>
-                    <a href="#projects" class="btn btn-outline">Lihat Proyek</a>
-                </div>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <div class="mobile-drawer-backdrop" data-close-drawer></div>
+        <nav class="mobile-drawer-panel" aria-label="Navigasi seluler">
+            <div class="mobile-drawer-head">
+                <span class="brand-monogram" aria-hidden="true">MAR</span>
+                <button type="button" class="drawer-close" id="drawer-close" aria-label="Tutup menu navigasi">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                </button>
             </div>
-            <div class="hero-image reveal delay-1">
-                <div class="image-wrapper">
-                    <!-- Placeholder untuk foto mirror dari user -->
-                    <img src="./assets/profile atha.jpg" alt="Muhammad Athaillah Asy-syifa' Selfie">
-                    <div class="glow"></div>
+            <ul class="mobile-nav-list">
+                <li><a href="#home" class="mobile-nav-link">Beranda</a></li>
+                <li><a href="#about" class="mobile-nav-link">Profil &amp; Tentang Saya</a></li>
+                <li><a href="#skills" class="mobile-nav-link">Software Skills</a></li>
+                <li><a href="#experience" class="mobile-nav-link">Pendidikan &amp; Pengalaman</a></li>
+                <li><a href="#certificates" class="mobile-nav-link">Sertifikat</a></li>
+                <li><a href="#projects" class="mobile-nav-link">Recap Project</a></li>
+                <li><a href="#contact" class="mobile-nav-link">Hubungi Saya</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <main id="main-content">
+        <!-- Hero Section (Editorial Cover Style) -->
+        <section id="home" class="hero-section">
+            <div class="hero-ambient" aria-hidden="true"></div>
+            <div class="container hero-layout">
+                <div class="hero-copy-column">
+                    <div class="hero-title-group">
+                        <h1 class="hero-display">
+                            <span class="hero-word">PORTFOLIO</span>
+                            <span class="hero-year">2026</span>
+                        </h1>
+                        <p class="hero-role">
+                            <span class="role-square" aria-hidden="true"></span>
+                            BUSINESS ANALYST &amp; SISTEM INFORMASI
+                        </p>
+                        <p class="hero-intro">
+                            Halo, saya <strong>Muhammad Athaillah Asy-syifa'</strong>. Menganalisis sistem bisnis secara strategis dan memadukan wawasan data untuk menghadirkan solusi digital yang terukur.
+                        </p>
+                    </div>
+
+                    <nav class="hero-menu" aria-label="Pintasan bagian portofolio">
+                        <a href="#about" class="hero-menu-item hero-menu-primary">START</a>
+                        <a href="#skills" class="hero-menu-item">SKILLS</a>
+                        <a href="#projects" class="hero-menu-item">PROJECTS</a>
+                        <a href="#contact" class="hero-menu-item">CONTACT</a>
+                    </nav>
+                </div>
+
+                <div class="hero-portrait-figure">
+                    <img
+                        src="./assets/profile-hero.jpg"
+                        alt="Potret Muhammad Athaillah Asy-syifa' mengenakan jas hitam dan kacamata bening"
+                        width="540"
+                        height="720"
+                        fetchpriority="high"
+                        class="hero-portrait-full">
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
-        <section id="about" class="about container">
-            <div class="section-header reveal">
-                <h2>Tentang <span class="gradient-text">Saya</span></h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-text reveal delay-1">
-                    <p>Saya adalah seorang Business Analyst yang menggabungkan kemampuan analisis data strategis dengan
-                        pemahaman mendalam mengenai kebutuhan bisnis modern. Saat ini, saya merupakan mahasiswa semester
-                        2 Program Studi Sistem Informasi, Telkom University.</p>
-                    <p>Fokus saya adalah mengubah kompleksitas data operasional menjadi rekomendasi strategis yang
-                        actionable. Menggabungkan disiplin ilmu sistem informasi dan product management, saya memastikan
-                        setiap solusi IT yang diterapkan berfokus pada hasil yang efisien dan selaras dengan tujuan
-                        organisasi jangka panjang.</p>
+        <!-- About & Software Skills Section (Editorial Profile Spread) -->
+        <section id="about" class="profile-section">
+            <div class="container profile-grid">
+                <div class="profile-left reveal">
+                    <p class="profile-kicker">HELLO, I AM</p>
+                    <h2 class="profile-name">MUHAMMAD ATHAILLAH ASY-SYIFA'</h2>
+                    <div class="profile-portrait-frame">
+                        <img
+                            src="./assets/profile-about.jpg"
+                            alt="Potret editorial Muhammad Athaillah Asy-syifa' duduk di meja kerja dengan blazer abu-abu gelap dan kacamata bening"
+                            width="420"
+                            height="520"
+                            loading="lazy"
+                            class="profile-portrait-img">
+                    </div>
 
-                    <div class="stats-container">
-                        <div class="stat-card">
-                            <h3>2+</h3>
-                            <p>Tahun Pengalaman</p>
+                    <div class="profile-stats" aria-label="Ringkasan pengalaman">
+                        <div class="stat-item">
+                            <span class="stat-value">2+</span>
+                            <span class="stat-label">Tahun Pengalaman</span>
                         </div>
-                        <div class="stat-card">
-                            <h3>10+</h3>
-                            <p>Proyek Selesai</p>
+                        <div class="stat-item">
+                            <span class="stat-value">10+</span>
+                            <span class="stat-label">Proyek Selesai</span>
                         </div>
-                        <div class="stat-card">
-                            <h3>100%</h3>
-                            <p>Analisis Strategis</p>
+                        <div class="stat-item">
+                            <span class="stat-value">S1</span>
+                            <span class="stat-label">Telkom University</span>
                         </div>
                     </div>
                 </div>
-                <div class="about-visual reveal delay-2">
-                    <div class="glass-container">
-                        <img src="./assets/profile.jpg" alt="About Information">
-                        <div class="floating-badge top-right">
-                            <i class="fas fa-chart-line"></i> Strategic
+
+                <div class="profile-right reveal">
+                    <div class="about-block">
+                        <h2 class="section-display">ABOUT ME</h2>
+                        <p class="about-copy">
+                            Saya adalah seorang Business Analyst yang menggabungkan kemampuan analisis data strategis dengan pemahaman mendalam mengenai kebutuhan bisnis modern. Saat ini, saya merupakan mahasiswa Program Studi Sistem Informasi, Telkom University.
+                        </p>
+                        <p class="about-copy">
+                            Fokus saya adalah mengubah kompleksitas data operasional menjadi rekomendasi strategis yang dapat ditindaklanjuti. Dengan memadukan disiplin ilmu sistem informasi dan product management, saya memastikan setiap solusi IT berjalan efisien dan selaras dengan tujuan organisasi jangka panjang.
+                        </p>
+
+                        <div class="pillars-row">
+                            <article class="pillar-card">
+                                <h3>Pendekatan Analisis</h3>
+                                <p>Memetakan alur kerja dan kebutuhan pengguna secara sistematis sebelum merancang solusi digital.</p>
+                            </article>
+                            <article class="pillar-card">
+                                <h3>Misi Utama</h3>
+                                <p>Menjembatani tujuan bisnis dengan eksekusi teknis yang rapi, responsif, dan mudah dipelihara.</p>
+                            </article>
                         </div>
-                        <div class="floating-badge bottom-left">
-                            <i class="fas fa-lightbulb"></i> Innovative
+                    </div>
+
+                    <!-- Software Skills (Reference 2 layout + Reference 3 Tech Stack with Modern Icons) -->
+                    <div id="skills" class="skills-block">
+                        <div class="skills-head">
+                            <h2 class="section-display">SOFTWARE SKILLS</h2>
+                            <p class="skills-hint">Pilih ikon untuk melihat peran teknologi dalam alur kerja.</p>
+                        </div>
+
+                        <div class="skill-tiles" role="list" aria-label="Tech Stack dan Tools">
+                            <!-- 1. Laravel -->
+                            <button
+                                type="button"
+                                class="skill-tile is-selected"
+                                data-skill-name="Laravel"
+                                data-skill-role="Backend Framework"
+                                data-skill-desc="Membangun arsitektur web terstruktur, REST API, autentikasi, dan manajemen database berbasis PHP modern."
+                                aria-pressed="true">
+                                <span class="skill-icon-box icon-laravel" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <path d="M5.5 9.2L11.2 6l5.7 3.2v6.4l-5.7 3.2-5.7-3.2V9.2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <path d="M16.9 15.6l5.2-3 4.4 2.5v5.6l-5.2 3-4.4-2.5v-5.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <path d="M11.2 18.8v6.2l5.7 3.2 9.6-5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M5.5 9.2l5.7 3.2 5.7-3.2M11.2 12.4v6.4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Laravel</span>
+                            </button>
+
+                            <!-- 2. PHP -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="PHP"
+                                data-skill-role="Server-Side Language"
+                                data-skill-desc="Pengembangan logika sisi server, pemrosesan formulir, dan integrasi aplikasi web dinamis."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-php" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <ellipse cx="16" cy="16" rx="13" ry="8.5" stroke="currentColor" stroke-width="1.8" />
+                                        <text x="16" y="19.5" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="700" letter-spacing="-0.3">php</text>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">PHP</span>
+                            </button>
+
+                            <!-- 3. Python -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="Python"
+                                data-skill-role="Data Analysis &amp; Scripting"
+                                data-skill-desc="Pengolahan data, otomasi alur kerja, dan eksplorasi wawasan bisnis berbasis data."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-python" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <path d="M15.8 5C11.4 5 11.8 6.9 11.8 6.9v2.7h4.2v.9H9.5S6 10.1 6 14.8s3 4.5 3 4.5h1.8v-2.2s-.1-3 3-3h5.1s2.9 0 2.9-2.8V7.8S22.2 5 15.8 5z" fill="#4B8BBE" />
+                                        <circle cx="13.5" cy="7.6" r="1.1" fill="#08111F" />
+                                        <path d="M16.2 27c4.4 0 4-1.9 4-1.9v-2.7H16v-.9h6.5s3.5.4 3.5-4.3-3-4.5-3-4.5h-1.8v2.2s.1 3-3 3h-5.1s-2.9 0-2.9 2.8v3.5S9.8 27 16.2 27z" fill="#FFD43B" />
+                                        <circle cx="18.5" cy="24.4" r="1.1" fill="#08111F" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Python</span>
+                            </button>
+
+                            <!-- 4. Java -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="Java"
+                                data-skill-role="Object-Oriented Programming"
+                                data-skill-desc="Pemrograman berorientasi objek untuk pengembangan sistem akademik dan aplikasi terstruktur."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-java" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <path d="M14.5 6.5c1.5 1.8-1.5 3.3 0 5M18.5 5.5c1.5 2-1.5 3.8 0 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M8.5 14.5h12v5.5a5 5 0 01-5 5h-2a5 5 0 01-5-5v-5.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <path d="M20.5 15.8h2.2a2.3 2.3 0 010 4.6h-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M7.5 27h15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Java</span>
+                            </button>
+
+                            <!-- 5. C# -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="C#"
+                                data-skill-role="Application Development"
+                                data-skill-desc="Pengembangan aplikasi desktop dan logika sistem terstruktur di ekosistem .NET."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-csharp" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <path d="M16 4.5L26 10.2v11.6L16 27.5 6 21.8V10.2L16 4.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <text x="16" y="19.5" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700">C#</text>
+                                    </svg>
+                                </span>
+                                <span class="skill-name">C#</span>
+                            </button>
+
+                            <!-- 6. MySQL -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="MySQL"
+                                data-skill-role="Relational Database"
+                                data-skill-desc="Perancangan skema ERD, normalisasi tabel, dan penulisan query SQL untuk kebutuhan pelaporan bisnis."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-mysql" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <ellipse cx="16" cy="9.5" rx="9" ry="3.8" stroke="currentColor" stroke-width="1.8" />
+                                        <path d="M7 9.5v13c0 2.1 4 3.8 9 3.8s9-1.7 9-3.8v-13" stroke="currentColor" stroke-width="1.8" />
+                                        <path d="M7 16c0 2.1 4 3.8 9 3.8s9-1.7 9-3.8" stroke="currentColor" stroke-width="1.8" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">MySQL</span>
+                            </button>
+
+                            <!-- 7. Figma -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="Figma"
+                                data-skill-role="UI/UX &amp; Prototyping"
+                                data-skill-desc="Wireframing, perancangan antarmuka sistem informasi, dan prototipe interaktif untuk validasi pengguna."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-figma" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <path d="M12.5 5.5H16v7h-3.5a3.5 3.5 0 010-7z" fill="#F24E1E" />
+                                        <path d="M16 5.5h3.5a3.5 3.5 0 010 7H16v-7z" fill="#FF7262" />
+                                        <path d="M12.5 12.5H16v7h-3.5a3.5 3.5 0 010-7z" fill="#A259FF" />
+                                        <circle cx="19.5" cy="16" r="3.5" fill="#1ABCFE" />
+                                        <path d="M12.5 19.5H16V23a3.5 3.5 0 11-3.5-3.5z" fill="#0ACF83" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Figma</span>
+                            </button>
+
+                            <!-- 8. Git -->
+                            <button
+                                type="button"
+                                class="skill-tile"
+                                data-skill-name="Git"
+                                data-skill-role="Version Control"
+                                data-skill-desc="Pengelolaan versi kode, kolaborasi tim lewat branch, dan sinkronisasi proyek di GitHub."
+                                aria-pressed="false">
+                                <span class="skill-icon-box icon-git" aria-hidden="true">
+                                    <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+                                        <rect x="6.8" y="6.8" width="18.4" height="18.4" rx="3.2" transform="rotate(45 16 16)" stroke="currentColor" stroke-width="1.8" />
+                                        <circle cx="16" cy="11.2" r="1.8" fill="currentColor" />
+                                        <circle cx="16" cy="20.8" r="1.8" fill="currentColor" />
+                                        <circle cx="20.5" cy="15.8" r="1.8" fill="currentColor" />
+                                        <path d="M16 13v6M17.2 12.4l2.2 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                                <span class="skill-name">Git</span>
+                            </button>
+                        </div>
+
+                        <div class="skill-readout" id="skill-readout" aria-live="polite">
+                            <div class="skill-readout-top">
+                                <strong id="skill-readout-name">Laravel</strong>
+                                <span class="skill-readout-role" id="skill-readout-role">Backend Framework</span>
+                            </div>
+                            <p id="skill-readout-desc">Membangun arsitektur web terstruktur, REST API, autentikasi, dan manajemen database berbasis PHP modern.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Experience Section -->
-        <section id="experience" class="experience container">
-            <div class="section-header reveal">
-                <h2>Pengalaman & <span class="gradient-text">Pendidikan</span></h2>
-            </div>
+        <!-- Education & Experience Section (Reference 2 Metadata Grid + Reference 1 Rich Entries) -->
+        <section id="experience" class="credentials-section">
+            <div class="container">
+                <div class="credentials-grid">
+                    <!-- Left Column: Education & Communication -->
+                    <div class="edu-column reveal">
+                        <h2 class="section-display">EDUCATION</h2>
 
-            <div class="timeline-container">
-                <div class="timeline-item reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card hover-glow">
-                        <div class="year">2026 - sekarang</div>
-                        <h3>Business Analyst</h3>
-                        <div class="organization">Perusahaan / Institusi</div>
-                        <ul>
-                            <li>Melakukan identifikasi, analisis, dan dokumentasi detail mengenai kebutuhan proses
-                                bisnis perusahaan.</li>
-                            <li>Mengoptimalkan alur operasional melalui implementasi solusi perangkat lunak yang andal.
+                        <article class="edu-entry">
+                            <p class="entry-period">2025 - Sekarang</p>
+                            <h3>S1 Sistem Informasi</h3>
+                            <p class="entry-org">Telkom University</p>
+                            <p class="entry-desc">
+                                Berfokus pada UI/UX, Business Analyst, dan pengembangan keterampilan analisis sistem informasi terintegrasi modern.
+                            </p>
+                        </article>
+
+                        <div class="language-block">
+                            <h3 class="sub-display">LANGUAGE (COMMUNICATION)</h3>
+                            <dl class="language-list">
+                                <div class="language-row">
+                                    <dt>Bahasa Indonesia</dt>
+                                    <dd>Native / Aktif</dd>
+                                </div>
+                                <div class="language-row">
+                                    <dt>Bahasa Inggris</dt>
+                                    <dd>Menengah (Teknis &amp; Dokumentasi)</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Experience Timeline -->
+                    <div class="exp-column reveal">
+                        <h2 class="section-display">EXPERIENCE</h2>
+
+                        <ol class="exp-list">
+                            <li class="exp-entry">
+                                <div class="exp-meta">
+                                    <span class="entry-period">OKT 2026 - DES 2026</span>
+                                    <span class="entry-org">Proyek Sistem Informasi (Studi Kasus RM Batik Garutan)</span>
+                                </div>
+                                <h3>Systems Analyst &amp; UI/UX Designer</h3>
+                                <ul>
+                                    <li>Menganalisis kebutuhan bisnis dan merancang konsep sistem katalog digital serta e-commerce untuk produk batik lokal.</li>
+                                    <li>Menyusun alur interaksi pengguna dan prototipe antarmuka yang berfokus pada edukasi filosofi motif serta fitur proteksi replika.</li>
+                                    <li>Memetakan kebutuhan fungsional sistem agar selaras dengan tujuan bisnis dan kemudahan penggunaan bagi pelanggan.</li>
+                                </ul>
                             </li>
-                            <li>Bekerja lintas divisi untuk memastikan requirement fungsional sistem terpenuhi sesuai
-                                harapan pengguna.</li>
-                        </ul>
+
+                            <li class="exp-entry">
+                                <div class="exp-meta">
+                                    <span class="entry-period">OKT 2026 - DES 2026</span>
+                                    <span class="entry-org">Proyek Tim Pengembangan Web (RentalMobilApp)</span>
+                                </div>
+                                <h3>Web Developer</h3>
+                                <ul>
+                                    <li>Mengembangkan aplikasi web manajemen rental kendaraan dan bengkel menggunakan framework Laravel dan basis data MySQL.</li>
+                                    <li>Mengimplementasikan sistem <em>Role-Based Access Control</em> (RBAC) serta <em>RESTful API</em> untuk mengelola hak akses dan pertukaran data.</li>
+                                    <li>Berkolaborasi dalam tim menggunakan Git dan GitHub untuk pengelolaan versi kode dan integrasi fitur secara terstruktur.</li>
+                                </ul>
+                            </li>
+
+                            <li class="exp-entry">
+                                <div class="exp-meta">
+                                    <span class="entry-period">JUL 2026 - AGU 2026</span>
+                                    <span class="entry-org">Google Cloud &amp; Dicoding</span>
+                                </div>
+                                <h3>Participant - Google Cloud Arcade Facilitator Program</h3>
+                                <ul>
+                                    <li>Menyelesaikan serangkaian praktik langsung (<em>hands-on labs</em>) terkait infrastruktur cloud dan pengolahan data menggunakan layanan Google Cloud.</li>
+                                    <li>Mendalami pengelolaan serta analisis data menggunakan BigQuery untuk mendukung kebutuhan pengambilan keputusan berbasis data.</li>
+                                </ul>
+                            </li>
+
+                            <li class="exp-entry">
+                                <div class="exp-meta">
+                                    <span class="entry-period">2025 - 2027</span>
+                                    <span class="entry-org">Telkom University</span>
+                                </div>
+                                <h3>Staf Media &amp; Creative UKM Cirebon</h3>
+                                <ul>
+                                    <li>Memproduksi materi multimedia publikasi dan merencanakan kampanye digital interaktif.</li>
+                                    <li>Menerapkan pendekatan analitik pada performa media sosial untuk meningkatkan jangkauan audiens.</li>
+                                </ul>
+                            </li>
+                        </ol>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="timeline-item reveal delay-1">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card hover-glow">
-                        <div class="year">2026 - sekarang</div>
-                        <h3>Magang Web Developer</h3>
-                        <div class="organization">Self-Employed</div>
-                        <ul>
-                            <li>Mengembangkan platform berbasis web terkini yang highly-responsive dengan framework
-                                React.js.</li>
-                            <li>Meningkatkan standarisasi arsitektur UI/UX digital untuk efisiensi beban kerja frontend.
+        <!-- Certificates Section -->
+        <section id="certificates" class="certificates-section">
+            <div class="container reveal">
+                <div class="certificates-header">
+                    <h2 class="section-display">CERTIFICATES</h2>
+                    <p>Sertifikasi proyek dan kompetensi teknis terverifikasi.</p>
+                </div>
+
+                <div class="certificates-list">
+                    <article class="cert-card">
+                        <div class="cert-preview">
+                            <img
+                                src="./assets/cert-azure-iot-hub.png"
+                                alt="Sertifikat Coursera: Getting started with Azure IoT Hub atas nama Muhammad Athaillah Asy-syifa'"
+                                width="560"
+                                height="430"
+                                loading="lazy"
+                                class="cert-image">
+                        </div>
+
+                        <div class="cert-body">
+                            <div class="cert-meta">
+                                <span class="cert-issuer">Coursera Project Certificate</span>
+                                <span class="cert-date">19 Desember 2026</span>
+                            </div>
+
+                            <h3>Getting Started with Azure IoT Hub</h3>
+
+                            <p class="cert-desc">
+                                Menyelesaikan proyek online Getting started with Azure IoT Hub yang diselenggarakan oleh Coursera pada 19 Desember 2026, mempelajari konfigurasi layanan cloud IoT dan konektivitas perangkat menggunakan Microsoft Azure.
+                            </p>
+
+                            <div class="slot-tags">
+                                <span>Microsoft Azure</span>
+                                <span>Azure IoT Hub</span>
+                                <span>Cloud IoT</span>
+                                <span>Coursera</span>
+                            </div>
+
+                            <a
+                                href="https://coursera.org/verify/T0GNTX3KCDC1"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="cert-verify-link">
+                                Verifikasi Sertifikat
+                                <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-preview">
+                            <img
+                                src="./assets/cert-wix-adi.jpg"
+                                alt="Sertifikat Coursera: Build an Automated Landing page using AI from Wix ADI atas nama Muhammad Athaillah Asy-syifa'"
+                                width="560"
+                                height="430"
+                                loading="lazy"
+                                class="cert-image">
+                        </div>
+
+                        <div class="cert-body">
+                            <div class="cert-meta">
+                                <span class="cert-issuer">Coursera Project Certificate</span>
+                                <span class="cert-date">15 Agustus 2026</span>
+                            </div>
+
+                            <h3>Build an Automated Landing page using AI from Wix ADI</h3>
+
+                            <p class="cert-desc">
+                                Sertifikat proyek dari Coursera yang memvalidasi keterampilan praktis dalam merancang dan membangun landing page secara otomatis menggunakan Wix ADI, mulai dari penyusunan tata letak hingga penyesuaian konten visual.
+                            </p>
+
+                            <div class="slot-tags">
+                                <span>Wix ADI</span>
+                                <span>Landing Page</span>
+                                <span>Web Design</span>
+                                <span>Coursera</span>
+                            </div>
+
+                            <a
+                                href="https://coursera.org/verify/5G9LZYFZ1TXF"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="cert-verify-link">
+                                Verifikasi Sertifikat
+                                <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-preview">
+                            <img
+                                src="./assets/cert-azure-rest-api.jpg"
+                                alt="Sertifikat Coursera: Azure create a REST API using NodeJS Serverless Functions atas nama Muhammad Athaillah Asy-syifa'"
+                                width="560"
+                                height="430"
+                                loading="lazy"
+                                class="cert-image">
+                        </div>
+
+                        <div class="cert-body">
+                            <div class="cert-meta">
+                                <span class="cert-issuer">Coursera Project Certificate</span>
+                                <span class="cert-date">6 Agustus 2026</span>
+                            </div>
+
+                            <h3>Azure: create a REST API using NodeJS Serverless Functions</h3>
+
+                            <p class="cert-desc">
+                                Sertifikat proyek dari Coursera yang memvalidasi keterampilan praktis dalam membangun dan men-deploy RESTful API di Microsoft Azure menggunakan Node.js dan arsitektur serverless, termasuk integrasi layanan backend serta konfigurasi aplikasi cloud.
+                            </p>
+
+                            <div class="slot-tags">
+                                <span>Microsoft Azure</span>
+                                <span>Node.js</span>
+                                <span>REST API</span>
+                                <span>Serverless</span>
+                            </div>
+
+                            <a
+                                href="https://coursera.org/verify/HG8GUERKTUP7"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="cert-verify-link">
+                                Verifikasi Sertifikat
+                                <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="cert-card">
+                        <div class="cert-preview">
+                            <img
+                                src="./assets/cert-business-analysis.jpg"
+                                alt="Sertifikat Coursera: Business Analysis and Process Management atas nama Muhammad Athaillah Asy-syifa'"
+                                width="560"
+                                height="430"
+                                loading="lazy"
+                                class="cert-image">
+                        </div>
+
+                        <div class="cert-body">
+                            <div class="cert-meta">
+                                <span class="cert-issuer">Coursera Project Certificate</span>
+                                <span class="cert-date">21 Juli 2026</span>
+                            </div>
+
+                            <h3>Business Analysis &amp; Process Management</h3>
+
+                            <p class="cert-desc">
+                                Sertifikat proyek dari Coursera yang memberikan praktik langsung dalam mengidentifikasi kebutuhan bisnis, menganalisis dan memetakan proses bisnis, menemukan hambatan operasional, serta merancang alur kerja yang lebih efisien untuk kinerja organisasi.
+                            </p>
+
+                            <div class="slot-tags">
+                                <span>Business Analysis</span>
+                                <span>Process Management</span>
+                                <span>Workflow Mapping</span>
+                                <span>Coursera</span>
+                            </div>
+
+                            <a
+                                href="https://coursera.org/verify/03S9J6JGNC2J"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="cert-verify-link">
+                                Verifikasi Sertifikat
+                                <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Reference 2 Showcase Frame, Honest In-Progress State per User Request) -->
+        <section id="projects" class="projects-section">
+            <div class="container">
+                <div class="projects-header reveal">
+                    <h2 class="section-display">RECAP PROJECT <span class="year-outline">2026</span></h2>
+                    <p class="projects-note">Kumpulan proyek web dan studi kasus yang sudah berjalan maupun yang sedang dalam tahap pengembangan.</p>
+                </div>
+
+                <!-- TODO: Tambahkan tautan demo langsung dan screenshot aplikasi setelah proyek lainnya selesai digarap -->
+                <div class="projects-showcase reveal">
+                    <a
+                        href="https://rental-mobil-app-nine.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-slot project-slot-featured project-slot-live"
+                        aria-label="Buka live demo Rental Car Hub di tab baru">
+                        <div class="slot-visual slot-visual-media">
+                            <img
+                                src="./assets/project-rental-car-hub.jpg"
+                                alt="Tangkapan layar dashboard aplikasi Rental Car Hub"
+                                width="640"
+                                height="360"
+                                loading="lazy"
+                                class="slot-screenshot">
+                            <span class="slot-code">01 / FULL-STACK WEB APP</span>
+                        </div>
+                        <div class="slot-body">
+                            <span class="status-label status-label-live">LIVE</span>
+                            <h3>Rental Car Hub</h3>
+                            <p>Aplikasi web manajemen rental mobil, armada kendaraan, paket sewa, dan bengkel dengan autentikasi multi-role (RBAC), REST API, serta integrasi API publik BMKG, Wilayah Indonesia, dan Kurs Mata Uang.</p>
+                            <div class="slot-tags">
+                                <span>Laravel 12</span>
+                                <span>Tailwind CSS</span>
+                                <span>Supabase</span>
+                                <span>REST API</span>
+                                <span>Vercel</span>
+                            </div>
+                            <p class="slot-demo-note">
+                                <strong>Demo Login:</strong> user@bengkel.com / user123 (atau admin@bengkel.com / admin123)
+                            </p>
+                            <span class="slot-cta">
+                                Lihat Live Demo
+                                <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <article class="project-slot project-slot-featured project-slot-live project-slot-stretched">
+                        <div class="slot-visual slot-visual-media">
+                            <img
+                                src="./assets/project-quiznmatch.jpg"
+                                alt="Tangkapan layar antarmuka aplikasi QuiznMatch: Interactive Quiz and Live Arena"
+                                width="640"
+                                height="360"
+                                loading="lazy"
+                                class="slot-screenshot">
+                            <span class="slot-code">02 / WEB APP &amp; FULLSTACK</span>
+                        </div>
+                        <div class="slot-body">
+                            <span class="status-label status-label-live">LIVE</span>
+                            <h3>QuiznMatch: Interactive Quiz &amp; Live Arena</h3>
+                            <p>Platform kuis interaktif multi-mode (Kahoot, Match Up, Memory Card) dan lomba Quiz Bareng real-time dengan leaderboard langsung, AI Quiz Generator, audio pixel 8-bit, serta autentikasi Google &amp; penyimpanan cloud per akun.</p>
+                            <div class="slot-tags">
+                                <span>JavaScript</span>
+                                <span>Tailwind CSS</span>
+                                <span>Supabase</span>
+                                <span>Gemini AI</span>
+                                <span>WebRTC</span>
+                            </div>
+                            <div class="slot-actions">
+                                <a
+                                    href="https://quiz-app-sandy-rho.vercel.app"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="slot-cta slot-cta-stretched"
+                                    aria-label="Buka live demo QuiznMatch di tab baru">
+                                    Lihat Live
+                                    <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                                </a>
+                                <a
+                                    href="https://github.com/Rexxyzatha/QuiznMatch-apps"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="slot-cta-secondary">
+                                    GitHub
+                                    <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-slot project-slot-featured project-slot-case">
+                        <div class="slot-visual slot-visual-media">
+                            <img
+                                src="./assets/project-batiku-home.png"
+                                alt="Mockup Beranda Batik Tulis Garutan RM (BATIKU): Heritage E-Commerce and Digital Motif Museum"
+                                width="640"
+                                height="400"
+                                loading="lazy"
+                                class="slot-screenshot slot-screenshot-viewport">
+                            <span class="slot-code">03 / UI/UX CASE STUDY</span>
+                        </div>
+                        <div class="slot-body">
+                            <span class="status-label status-label-case">UI/UX DESIGN &middot; 2026</span>
+                            <h3>Batik Tulis Garutan RM (BATIKU): Heritage E-Commerce &amp; Digital Motif Museum</h3>
+                            <p>Merancang prototipe web High-Fidelity (30 layar desktop) untuk rumah batik tulis tradisional Garut sejak 1978. Menggabungkan museum digital filosofi motif, catatan hak cipta, reservasi workshop, serta alur 3 langkah Keranjang hingga Checkout Direct WhatsApp dengan format pesan otomatis.</p>
+                            <div class="slot-tags">
+                                <span>UI/UX Design</span>
+                                <span>Web Prototype</span>
+                                <span>Design System</span>
+                                <span>Usability Testing</span>
+                                <span>Figma</span>
+                            </div>
+                            <div class="slot-actions">
+                                <button
+                                    type="button"
+                                    class="slot-cta slot-cta-case"
+                                    id="open-batiku-modal"
+                                    aria-haspopup="dialog"
+                                    aria-controls="batiku-modal">
+                                    Lihat Case Study
+                                </button>
+                                <a
+                                    href="https://www.figma.com/design/U3l7qpTiHgbJMmI8psnM5G/Tubes-PI-Kelompok-6"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="slot-cta-secondary">
+                                    Lihat Prototype Figma
+                                    <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact & Thank You Closing Section (Reference 2 Closing Poster + Reference 1 Contact Form) -->
+        <section id="contact" class="contact-section">
+            <div class="container contact-grid">
+                <div class="contact-identity reveal">
+                    <h2 class="section-display">CONTACT ME</h2>
+
+                    <div class="contact-profile-row">
+                        <div class="contact-avatar">
+                            <img
+                                src="./assets/profile-hero.jpg"
+                                alt="Potret Muhammad Athaillah Asy-syifa' mengenakan jas hitam dan kacamata bening"
+                                width="128"
+                                height="128"
+                                loading="lazy">
+                        </div>
+
+                        <ul class="social-handle-list">
+                            <li>
+                                <a href="https://www.instagram.com/slvrkingg_?igsh=MWpiN2R4cHUyY3B5cA==" target="_blank" rel="noopener noreferrer" class="handle-link">
+                                    <span class="handle-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                                            <circle cx="12" cy="12" r="4" />
+                                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                                        </svg>
+                                    </span>
+                                    <span>@slvrkingg_</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/Rexxyzatha" target="_blank" rel="noopener noreferrer" class="handle-link">
+                                    <span class="handle-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0022 12.26C22 6.58 17.52 2 12 2z" />
+                                        </svg>
+                                    </span>
+                                    <span>github.com/Rexxyzatha</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.linkedin.com/in/muhammad-athaillah-a89a20302?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="handle-link">
+                                    <span class="handle-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 105.25 7.5A2 2 0 105.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.22 8.22C14.44 8.22 13.48 9.21 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.06 11.09C16.41 11.09 17.07 12.12 17.07 13.63V19.5H20.44V13.02Z" />
+                                        </svg>
+                                    </span>
+                                    <span>Muhammad Athaillah</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mailto:athaillahhzz@gmail.com" class="handle-link">
+                                    <span class="handle-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                                            <path d="M4 7l8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span>athaillahhzz@gmail.com</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="tel:+6285315497505" class="handle-link">
+                                    <span class="handle-icon" aria-hidden="true">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                                            <path d="M6.5 4h3l1.5 4.2-2 1.6a12 12 0 005.2 5.2l1.6-2L20 14.5v3a2 2 0 01-2.2 2A15.5 15.5 0 014.5 6.2 2 2 0 016.5 4z" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span>+62 853 1549 7505 (Cirebon, ID)</span>
+                                </a>
                             </li>
                         </ul>
                     </div>
-                </div>
 
-                <div class="timeline-item reveal delay-1">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card hover-glow">
-                        <div class="year">2025 - 2027</div>
-                        <h3>Staf media & creative UKM Cirebon</h3>
-                        <div class="organization">Telkom University</div>
-                        <ul>
-                            <li>Merealisasikan produksi materi multimedia publikasi dan merencanakan digital campaign
-                                interaktif.</li>
-                            <li>Mengaplikasikan pendekatan analytics kepada algoritma media sosial yang mendorong
-                                awareness audiens.</li>
-                        </ul>
+                    <div class="thank-you-banner" aria-hidden="true">
+                        <span class="thank-you-word">THANK YOU</span>
+                        <span class="thank-you-year">2026</span>
                     </div>
                 </div>
 
-                <div class="timeline-item reveal delay-2">
-                    <div class="timeline-marker accent-marker"></div>
-                    <div class="timeline-content glass-card hover-glow">
-                        <div class="year">2025 - sekarang</div>
-                        <h3>Sistem Informasi</h3>
-                        <div class="organization">Telkom University</div>
-                        <p class="caption">Berfokus pada UI/UX, Business Analyst, dan pengembangan keterampilan analisis
-                            sistem informasi terintegrasi modern.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+                <!-- Interactive Contact Form (Reference 1) -->
+                <div class="contact-form-panel reveal">
+                    <h3>Kirim Pesan Langsung</h3>
+                    <p class="form-intro">Terbuka untuk diskusi proyek, analisis bisnis, maupun kolaborasi pengembangan web.</p>
 
-        <!-- Projects Section -->
-        <section id="projects" class="projects container">
-            <div class="section-header reveal">
-                <h2>Proyek <span class="gradient-text">Profesional</span></h2>
-            </div>
-            <div class="projects-grid">
-
-                <div class="project-card glass-card hover-glow reveal">
-                    <div class="project-img bg-gradient-1"></div>
-                    <div class="project-info">
-                        <span class="category">BUSINESS STRATEGY</span>
-                        <h3>Digital Transformation Map</h3>
-                        <p>Pemetaan dan penyesuaian proses bisnis konvensional menuju arsitektur digital terpusat yang
-                            presisi dan minim risiko.</p>
-                        <div class="tags">
-                            <span>BPMN</span>
-                            <span>Strategi Ops</span>
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="field-group">
+                            <label for="sender-name">Nama Anda</label>
+                            <input
+                                type="text"
+                                id="sender-name"
+                                name="name"
+                                placeholder="Nama lengkap Anda"
+                                autocomplete="name"
+                                required>
+                            <span class="field-error" id="error-name" role="alert"></span>
                         </div>
-                        <a href="#" class="btn btn-small btn-outline">Lihat Detail</a>
-                    </div>
-                </div>
 
-                <div class="project-card glass-card hover-glow reveal delay-1">
-                    <div class="project-img bg-gradient-2"></div>
-                    <div class="project-info">
-                        <span class="category">UI/UX & WEB DEV</span>
-                        <h3>Platform Akademik Integrasi</h3>
-                        <p>Pengembangan portal layanan edukasi dengan standarisasi antarmuka intuitif untuk meningkatkan
-                            student and teacher experiences.</p>
-                        <div class="tags">
-                            <span>Frontend</span>
-                            <span>UI/UX</span>
+                        <div class="field-group">
+                            <label for="sender-email">Alamat Email</label>
+                            <input
+                                type="email"
+                                id="sender-email"
+                                name="email"
+                                placeholder="nama@email.com"
+                                autocomplete="email"
+                                required>
+                            <span class="field-error" id="error-email" role="alert"></span>
                         </div>
-                        <a href="#" class="btn btn-small btn-outline">Lihat Detail</a>
-                    </div>
-                </div>
 
-                <div class="project-card glass-card hover-glow reveal delay-2">
-                    <div class="project-img bg-gradient-3"></div>
-                    <div class="project-info">
-                        <span class="category">DATA ANALYTICS</span>
-                        <h3>Interactive Business Dashboard</h3>
-                        <p>Visulisasi dan analitik mendalam terkait perilaku pasar guna memfasilitasi pelaporan yang
-                            mempercepat pengambilan keputusan korporat.</p>
-                        <div class="tags">
-                            <span>Dashboard</span>
-                            <span>Data Visual</span>
+                        <div class="field-group">
+                            <label for="sender-message">Pesan</label>
+                            <textarea
+                                id="sender-message"
+                                name="message"
+                                rows="4"
+                                placeholder="Tuliskan kebutuhan proyek atau pesan Anda di sini..."
+                                required></textarea>
+                            <span class="field-error" id="error-message" role="alert"></span>
                         </div>
-                        <a href="#" class="btn btn-small btn-outline">Lihat Detail</a>
-                    </div>
-                </div>
 
-            </div>
-        </section>
+                        <button type="submit" class="btn-submit">Kirim Pesan via Email</button>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact container">
-            <div class="section-header reveal">
-                <h2>Hubungi <span class="gradient-text">Saya</span></h2>
-            </div>
-            <div class="contact-wrapper">
-                <div class="contact-details glass-card hover-glow reveal delay-1">
-                    <h3>Mari Berkolaborasi!</h3>
-                    <p>Terbuka terhadap kolaborasi lintas disiplin IT maupun project profesional yang butuh keahlian
-                        perencanaan bisnis & sistem formuler digital. Silakan sapa lewat kanal yang tersedia.</p>
-
-                    <div class="contact-info-list">
-                        <div class="info-item">
-                            <div class="icon-box"><i class="fas fa-envelope"></i></div>
-                            <div class="info-text">
-                                <span class="label">Email</span>
-                                <a href="mailto:athaillahhzz@gmail.com">athaillahhzz@gmail.com</a>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
-                            <div class="info-text">
-                                <span class="label">Phone / WhatsApp</span>
-                                <a href="tel:+6285315497505">+62 853 1549 7505</a>
-                            </div>
-                        </div>
-                        <div class="info-item">
-                            <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
-                            <div class="info-text">
-                                <span class="label">Location</span>
-                                <span>Cirebon, Indonesia</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="social-panel glass-card hover-glow reveal delay-2">
-                    <h3>Ikuti Saya di Media Sosial</h3>
-                    <div class="social-links-grid">
-                        <a href="https://github.com/Rexxyzatha" target="_blank" class="social-box">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/muhammad-athaillah-a89a20302?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                            target="_blank" class="social-box">
-                            <i class="fab fa-linkedin-in"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://www.instagram.com/slvrkingg_?igsh=MWpiN2R4cHUyY3B5cA==" target="_blank"
-                            class="social-box">
-                            <i class="fab fa-instagram"></i>
-                            <span>Instagram</span>
-                        </a>
-                    </div>
+                        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer container">
-        <div class="footer-bottom">
-            <h3 style="margin-bottom: 0.5rem; font-family: var(--font-heading); color: var(--text-main);">MAR</h3>
-            <p>made with love by MAR</p>
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span class="brand-monogram">MAR</span>
+            <p>Muhammad Athaillah Asy-syifa' &middot; Cirebon, Indonesia &middot; 2026</p>
+            <a href="#home" class="back-to-top">Kembali ke atas</a>
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Case Study Detail Modal: Batik Tulis Garutan RM (BATIKU) -->
+    <div
+        class="case-modal"
+        id="batiku-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="batiku-modal-title"
+        hidden>
+        <div class="case-modal-backdrop" data-close-modal></div>
+        <div class="case-modal-dialog" tabindex="-1">
+            <div class="case-modal-header">
+                <div class="case-modal-title-wrap">
+                    <span class="status-label status-label-case">UI/UX CASE STUDY &middot; 2026</span>
+                    <h2 id="batiku-modal-title">Batik Tulis Garutan RM (BATIKU): Heritage E-Commerce &amp; Digital Motif Museum</h2>
+                </div>
+                <button type="button" class="modal-close-btn" id="close-batiku-modal" aria-label="Tutup detail case study">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="case-modal-content">
+                <dl class="case-meta-grid">
+                    <div class="case-meta-item">
+                        <dt>Peran Saya</dt>
+                        <dd>UI/UX Designer &amp; System Analyst (Tim 5 orang: fokus pada Design System, Alur Keranjang &amp; Checkout Direct WhatsApp, Halaman Akun &amp; Riwayat, serta Panel Admin)</dd>
+                    </div>
+                    <div class="case-meta-item">
+                        <dt>Tools</dt>
+                        <dd>Figma, Maze.co, Visual Paradigm (UML)</dd>
+                    </div>
+                    <div class="case-meta-item">
+                        <dt>Cakupan</dt>
+                        <dd>30 Layar Desktop High-Fidelity (2026)</dd>
+                    </div>
+                </dl>
+
+                <section class="case-section">
+                    <h3>1. Problem</h3>
+                    <p>Pemesanan sebelumnya masih dilakukan secara manual lewat chat WhatsApp tanpa format baku, minim edukasi cerita filosofi di balik motif batik, serta rentan terhadap replikasi desain motif.</p>
+                </section>
+
+                <section class="case-section">
+                    <h3>2. Solution &amp; Key Features</h3>
+                    <ul class="case-list">
+                        <li>Katalog digital dengan filter teknik (Batik Tulis/Cap) &amp; jenis kain, dilengkapi halaman Detail Produk &amp; Filosofi Motif serta catatan hak cipta.</li>
+                        <li>Alur 3-Step Cart to Direct WhatsApp Checkout (Keranjang Belanja &rarr; Form Pengiriman &rarr; Pratinjau Pesan Otomatis ke WhatsApp Admin).</li>
+                        <li>Alur Reservasi Workshop Membatik (Jadwal, Formulir, Status Menunggu/Konfirmasi) &amp; Halaman Akun (Profil &amp; Riwayat).</li>
+                        <li>Panel Admin (Dashboard, Kelola Produk &amp; Validasi, Verifikasi Kuota Workshop).</li>
+                    </ul>
+                </section>
+
+                <section class="case-section">
+                    <h3>3. Design System Highlights</h3>
+                    <p>Dibangun menggunakan tipografi <strong>Newsreader</strong> (Heading) dan <strong>Plus Jakarta Sans</strong> (Body/UI) di atas 20-column desktop grid (1512px) dengan Figma Local Variables dan Auto-Layout.</p>
+                    <div class="swatch-grid" role="list" aria-label="Palet warna Design System BATIKU">
+                        <div class="swatch-chip" role="listitem">
+                            <span class="swatch-dot" style="background-color: #5C341E;" aria-hidden="true"></span>
+                            <div>
+                                <strong>Soga Brown</strong>
+                                <span>#5C341E</span>
+                            </div>
+                        </div>
+                        <div class="swatch-chip" role="listitem">
+                            <span class="swatch-dot" style="background-color: #FAF5EE;" aria-hidden="true"></span>
+                            <div>
+                                <strong>Kain Mori Ivory</strong>
+                                <span>#FAF5EE</span>
+                            </div>
+                        </div>
+                        <div class="swatch-chip" role="listitem">
+                            <span class="swatch-dot" style="background-color: #FFFDF9;" aria-hidden="true"></span>
+                            <div>
+                                <strong>Porcelain</strong>
+                                <span>#FFFDF9</span>
+                            </div>
+                        </div>
+                        <div class="swatch-chip" role="listitem">
+                            <span class="swatch-dot" style="background-color: #B88B4A;" aria-hidden="true"></span>
+                            <div>
+                                <strong>Antique Gold</strong>
+                                <span>#B88B4A</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="case-section">
+                    <h3>4. Research &amp; Validation</h3>
+                    <p>Pengujian dilakukan dengan metode <strong>Moderated Usability Testing (Think Aloud)</strong> melalui Maze.co menggunakan metrik SEQ dan SUS.</p>
+                    <div class="benchmark-row">
+                        <div class="benchmark-card">
+                            <span class="benchmark-label">Baseline Benchmark UT 1</span>
+                            <p>SUS <strong>75,0</strong> &middot; SEQ <strong>4,2 / 5,0</strong></p>
+                        </div>
+                        <!-- TODO: Isi skor SUS dan SEQ UT 2 setelah hasil iterasi Hi-Fi final tersedia -->
+                        <div class="benchmark-card benchmark-card-pending">
+                            <span class="benchmark-label">Iterasi Hi-Fi UT 2</span>
+                            <p>SUS <strong>[ISI SKOR SUS UT 2]</strong> &middot; SEQ <strong>[ISI SKOR SEQ UT 2]</strong></p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="case-section">
+                    <h3>5. Visual &amp; Mockup Gallery</h3>
+                    <div class="mockup-gallery">
+                        <figure class="mockup-slot mockup-slot-filled">
+                            <div class="mockup-frame">
+                                <img
+                                    src="./assets/project-batiku-home.png"
+                                    alt="Mockup layar Beranda Batik Tulis Garutan RM (BATIKU)"
+                                    width="480"
+                                    height="300"
+                                    loading="lazy">
+                            </div>
+                            <figcaption>01. Beranda (Homepage)</figcaption>
+                        </figure>
+
+                        <!-- TODO: Tambahkan gambar mockup Detail & Filosofi Produk, Alur Keranjang 1-3 Checkout WA, dan Design System -->
+                        <div class="mockup-slot mockup-slot-placeholder">
+                            <div class="mockup-placeholder-box">
+                                <span>Slot Mockup 02</span>
+                                <p>Detail &amp; Filosofi Produk (Coming soon)</p>
+                            </div>
+                        </div>
+
+                        <div class="mockup-slot mockup-slot-placeholder">
+                            <div class="mockup-placeholder-box">
+                                <span>Slot Mockup 03</span>
+                                <p>Alur Keranjang 1-3 Checkout WA (Coming soon)</p>
+                            </div>
+                        </div>
+
+                        <div class="mockup-slot mockup-slot-placeholder">
+                            <div class="mockup-placeholder-box">
+                                <span>Slot Mockup 04</span>
+                                <p>Design System &amp; Local Variables (Coming soon)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="case-modal-footer">
+                <a
+                    href="https://www.figma.com/design/U3l7qpTiHgbJMmI8psnM5G/Tubes-PI-Kelompok-6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="slot-cta slot-cta-case-link">
+                    Lihat Prototype Figma
+                    <span class="slot-cta-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+                <button type="button" class="slot-cta-secondary" data-close-modal>Tutup</button>
+            </div>
+        </div>
+    </div>
 </body>
 
 </html>
