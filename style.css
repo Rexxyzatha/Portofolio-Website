@@ -701,6 +701,26 @@ button:disabled {
     color: #ff6a4d;
 }
 
+.icon-javascript {
+    background: linear-gradient(145deg, #353010, #1d1a08);
+    color: #f7df1e;
+}
+
+.icon-tailwind {
+    background: linear-gradient(145deg, #0f2e40, #081a26);
+    color: #38bdf8;
+}
+
+.icon-supabase {
+    background: linear-gradient(145deg, #0d3326, #071c15);
+    color: #3ecf8e;
+}
+
+.icon-gemini {
+    background: linear-gradient(145deg, #16284f, #0c162e);
+    color: #8ab4f8;
+}
+
 .skill-name {
     font-size: 0.84rem;
     font-weight: 600;
