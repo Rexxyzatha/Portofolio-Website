@@ -254,4 +254,205 @@
 
         revealElements.forEach((el) => observer.observe(el));
     }
+
+    // Interactive 3D Hanging Lanyard ID Card
+    const lanyardStage = document.getElementById('lanyard-stage');
+    const cardRig = document.getElementById('id-card-rig');
+    const card3d = document.getElementById('id-card-3d');
+    const cardSheen = document.getElementById('id-card-sheen');
+    const flipBtn = document.getElementById('flip-id-card');
+    const ribbonLeft = document.getElementById('lanyard-ribbon-left');
+    const ribbonRight = document.getElementById('lanyard-ribbon-right');
+    const lanyardStitch = document.getElementById('lanyard-stitch');
+    const lanyardClasp = document.getElementById('lanyard-clasp');
+
+    if (lanyardStage && cardRig && card3d) {
+        let isFlipped = false;
+        const frontFace = card3d.querySelector('.id-card-front');
+        const backFace = card3d.querySelector('.id-card-back');
+
+        const toggleFlip = () => {
+            isFlipped = !isFlipped;
+            card3d.classList.toggle('is-flipped', isFlipped);
+            if (flipBtn) {
+                flipBtn.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+                flipBtn.textContent = isFlipped ? 'Lihat Depan' : 'Balik Kartu';
+            }
+            if (frontFace) frontFace.setAttribute('aria-hidden', isFlipped ? 'true' : 'false');
+            if (backFace) backFace.setAttribute('aria-hidden', isFlipped ? 'false' : 'true');
+        };
+
+        if (flipBtn) {
+            flipBtn.addEventListener('click', toggleFlip);
+        }
+
+        cardRig.addEventListener('dblclick', toggleFlip);
+
+        const anchorX = 210;
+        const anchorY = 8;
+        const restClipY = 94;
+
+        let posX = 0;
+        let posY = 0;
+        let velX = 0;
+        let velY = 0;
+        let tiltX = 0;
+        let tiltY = 0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+        let originX = 0;
+        let originY = 0;
+        let rafId = null;
+
+        const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+        const renderLanyardAndCard = () => {
+            const stageRect = lanyardStage.getBoundingClientRect();
+            const scaleX = stageRect.width > 0 ? 420 / stageRect.width : 1;
+            const scaleY = stageRect.height > 0 ? 560 / stageRect.height : 1;
+
+            const clipX = anchorX + posX * scaleX;
+            const clipY = restClipY + posY * scaleY;
+
+            // Natural bow on the lanyard strap when pulled sideways
+            const ctrlX = anchorX + (clipX - anchorX) * 0.44;
+            const ctrlY = (anchorY + clipY) * 0.52 + Math.abs(clipX - anchorX) * 0.08;
+
+            if (ribbonLeft) {
+                ribbonLeft.setAttribute('d', `M ${anchorX - 12} ${anchorY} Q ${ctrlX - 6} ${ctrlY} ${clipX - 5} ${clipY}`);
+            }
+            if (ribbonRight) {
+                ribbonRight.setAttribute('d', `M ${anchorX + 12} ${anchorY} Q ${ctrlX + 6} ${ctrlY} ${clipX + 5} ${clipY}`);
+            }
+            if (lanyardStitch) {
+                lanyardStitch.setAttribute('d', `M ${anchorX} ${anchorY} Q ${ctrlX} ${ctrlY} ${clipX} ${clipY}`);
+            }
+
+            const strapAngle = Math.atan2(clipX - anchorX, Math.max(24, clipY - anchorY)) * (180 / Math.PI);
+            const swingZ = clamp(-strapAngle * 0.65 - velX * 0.35, -24, 24);
+
+            if (lanyardClasp) {
+                lanyardClasp.setAttribute('transform', `translate(${clipX.toFixed(1)}, ${clipY.toFixed(1)}) rotate(${(-strapAngle * 0.55).toFixed(1)})`);
+            }
+
+            const rx = clamp(tiltX + posY * 0.12, -18, 18);
+            const ry = clamp(tiltY + posX * 0.16, -24, 24);
+
+            cardRig.style.transform = `translate3d(${posX.toFixed(2)}px, ${posY.toFixed(2)}px, 0) rotateZ(${swingZ.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+
+            if (cardSheen) {
+                const sheenX = clamp(50 + ry * 1.4, 15, 85);
+                const sheenY = clamp(24 - rx * 1.4, 10, 80);
+                cardSheen.style.background = `radial-gradient(circle at ${sheenX.toFixed(0)}% ${sheenY.toFixed(0)}%, rgba(214, 230, 255, 0.2) 0%, rgba(214, 230, 255, 0) 62%)`;
+            }
+        };
+
+        const stepPhysics = () => {
+            if (!isDragging) {
+                const stiffness = prefersReducedMotion ? 0.18 : 0.085;
+                const damping = prefersReducedMotion ? 0.65 : 0.84;
+
+                velX = (velX - posX * stiffness) * damping;
+                velY = (velY - posY * stiffness) * damping;
+                posX += velX;
+                posY += velY;
+                tiltX *= 0.86;
+                tiltY *= 0.86;
+            }
+
+            renderLanyardAndCard();
+
+            const isSettled =
+                !isDragging &&
+                Math.abs(posX) < 0.12 &&
+                Math.abs(posY) < 0.12 &&
+                Math.abs(velX) < 0.12 &&
+                Math.abs(velY) < 0.12 &&
+                Math.abs(tiltX) < 0.1 &&
+                Math.abs(tiltY) < 0.1;
+
+            if (isSettled) {
+                posX = 0;
+                posY = 0;
+                velX = 0;
+                velY = 0;
+                tiltX = 0;
+                tiltY = 0;
+                renderLanyardAndCard();
+                rafId = null;
+                return;
+            }
+
+            rafId = window.requestAnimationFrame(stepPhysics);
+        };
+
+        const ensureLoop = () => {
+            if (rafId === null) {
+                rafId = window.requestAnimationFrame(stepPhysics);
+            }
+        };
+
+        cardRig.addEventListener('pointerdown', (event) => {
+            if (event.button !== 0 && event.pointerType === 'mouse') return;
+            event.preventDefault();
+            isDragging = true;
+            cardRig.classList.add('is-dragging');
+            try {
+                cardRig.setPointerCapture(event.pointerId);
+            } catch (_) {
+                // Ignore if pointer capture is unavailable
+            }
+            dragStartX = event.clientX;
+            dragStartY = event.clientY;
+            originX = posX;
+            originY = posY;
+            velX = 0;
+            velY = 0;
+            ensureLoop();
+        });
+
+        cardRig.addEventListener('pointermove', (event) => {
+            if (isDragging) {
+                const nextX = clamp(originX + (event.clientX - dragStartX), -95, 95);
+                const nextY = clamp(originY + (event.clientY - dragStartY), -28, 95);
+                velX = (nextX - posX) * 0.45;
+                velY = (nextY - posY) * 0.45;
+                posX = nextX;
+                posY = nextY;
+                renderLanyardAndCard();
+                return;
+            }
+
+            if (prefersReducedMotion) return;
+
+            // Subtle 3D tilt on hover
+            const rect = cardRig.getBoundingClientRect();
+            const relX = (event.clientX - rect.left) / rect.width - 0.5;
+            const relY = (event.clientY - rect.top) / rect.height - 0.5;
+            tiltY = relX * 16;
+            tiltX = -relY * 14;
+            ensureLoop();
+        });
+
+        const releaseDrag = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            cardRig.classList.remove('is-dragging');
+            ensureLoop();
+        };
+
+        cardRig.addEventListener('pointerup', releaseDrag);
+        cardRig.addEventListener('pointercancel', releaseDrag);
+
+        cardRig.addEventListener('pointerleave', () => {
+            if (!isDragging) {
+                tiltX = 0;
+                tiltY = 0;
+                ensureLoop();
+            }
+        });
+
+        renderLanyardAndCard();
+    }
 })();

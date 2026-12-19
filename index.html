@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css?v=20261219">
+    <script src="script.js?v=20261219" defer></script>
 </head>
 
 <body>
@@ -118,14 +118,112 @@
                 <div class="profile-left reveal">
                     <p class="profile-kicker">HELLO, I AM</p>
                     <h2 class="profile-name">MUHAMMAD ATHAILLAH ASY-SYIFA'</h2>
-                    <div class="profile-portrait-frame">
-                        <img
-                            src="./assets/profile-about.jpg"
-                            alt="Potret editorial Muhammad Athaillah Asy-syifa' duduk di meja kerja dengan blazer abu-abu gelap dan kacamata bening"
-                            width="420"
-                            height="520"
-                            loading="lazy"
-                            class="profile-portrait-img">
+
+                    <div class="lanyard-stage" id="lanyard-stage">
+                        <!-- Dynamic SVG Lanyard Strap & Metal Clasp -->
+                        <svg class="lanyard-svg" id="lanyard-svg" viewBox="0 0 420 560" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="strap-grad-left" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#7c1227" />
+                                    <stop offset="55%" stop-color="#a11a34" />
+                                    <stop offset="100%" stop-color="#5e0d1d" />
+                                </linearGradient>
+                                <linearGradient id="strap-grad-right" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#0f233a" />
+                                    <stop offset="60%" stop-color="#19395c" />
+                                    <stop offset="100%" stop-color="#0b1726" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Top anchor bracket -->
+                            <rect x="184" y="0" width="52" height="10" rx="4" fill="#1b2d45" stroke="#334e70" stroke-width="1.2" />
+                            <!-- Left & right lanyard ribbons updated dynamically via JS -->
+                            <path id="lanyard-ribbon-left" d="M 198 8 Q 204 54 205 94" fill="none" stroke="url(#strap-grad-left)" stroke-width="14" stroke-linecap="butt" />
+                            <path id="lanyard-ribbon-right" d="M 222 8 Q 216 54 215 94" fill="none" stroke="url(#strap-grad-right)" stroke-width="14" stroke-linecap="butt" />
+                            <!-- Subtle center stitch line -->
+                            <path id="lanyard-stitch" d="M 210 8 Q 210 54 210 94" fill="none" stroke="rgba(241,245,249,0.22)" stroke-width="1.2" stroke-dasharray="4 4" />
+                            <!-- Metal swivel clip -->
+                            <g id="lanyard-clasp" transform="translate(210, 94)">
+                                <rect x="-11" y="-8" width="22" height="12" rx="3" fill="#2b3d54" stroke="#7c96b8" stroke-width="1.2" />
+                                <path d="M -5 4 L -5 14 A 5 5 0 0 0 5 14 L 5 4" fill="none" stroke="#9fb5d1" stroke-width="2.4" stroke-linecap="round" />
+                            </g>
+                        </svg>
+
+                        <!-- Draggable & Flippable 3D ID Card -->
+                        <div class="id-card-rig" id="id-card-rig">
+                            <div class="id-card-3d" id="id-card-3d">
+                                <!-- Front Face -->
+                                <div class="id-card-face id-card-front">
+                                    <div class="id-card-slot" aria-hidden="true"></div>
+                                    <div class="id-card-sheen" id="id-card-sheen" aria-hidden="true"></div>
+
+                                    <div class="id-card-top">
+                                        <span class="id-brand">MAR</span>
+                                        <span class="id-badge-year">PASS &middot; 2026</span>
+                                    </div>
+
+                                    <div class="id-card-photo-wrap">
+                                        <img
+                                            src="./assets/profile-about.jpg"
+                                            alt="Potret ID Card Muhammad Athaillah Asy-syifa' dengan blazer gelap dan kacamata bening"
+                                            width="320"
+                                            height="380"
+                                            loading="lazy"
+                                            draggable="false"
+                                            class="id-card-photo">
+                                    </div>
+
+                                    <div class="id-card-info">
+                                        <p class="id-card-fullname">MUHAMMAD ATHAILLAH</p>
+                                        <p class="id-card-role">Business Analyst &amp; Web Developer</p>
+                                        <div class="id-card-foot">
+                                            <span>Telkom University</span>
+                                            <span class="id-serial">ID-MAR-26</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Back Face -->
+                                <div class="id-card-face id-card-back" aria-hidden="true">
+                                    <div class="id-card-slot"></div>
+                                    <div class="id-card-top">
+                                        <span class="id-brand">MAR</span>
+                                        <span class="id-badge-year">CREDENTIAL</span>
+                                    </div>
+
+                                    <div class="id-back-body">
+                                        <p class="id-back-heading">PROFILE SUMMARY</p>
+                                        <p class="id-back-text">Mahasiswa S1 Sistem Informasi Telkom University dengan fokus Business Analysis, UI/UX, dan Full-Stack Web Development.</p>
+
+                                        <div class="id-back-meta">
+                                            <div>
+                                                <span class="id-back-label">CORE STACK</span>
+                                                <span class="id-back-val">Laravel &middot; Python &middot; Figma &middot; Supabase</span>
+                                            </div>
+                                            <div>
+                                                <span class="id-back-label">BASE</span>
+                                                <span class="id-back-val">Cirebon, Indonesia</span>
+                                            </div>
+                                            <div>
+                                                <span class="id-back-label">CONTACT</span>
+                                                <span class="id-back-val">athaillahhzz@gmail.com</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="id-barcode" aria-hidden="true">
+                                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                        </div>
+                                        <p class="id-back-serial">VERIFIED PORTFOLIO &middot; MAR-2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lanyard-controls">
+                        <span class="lanyard-hint">Tarik &amp; ayunkan kartu, atau balik untuk lihat sisi belakang.</span>
+                        <button type="button" class="btn-flip-card" id="flip-id-card" aria-pressed="false">
+                            Balik Kartu
+                        </button>
                     </div>
 
                     <div class="profile-stats" aria-label="Ringkasan pengalaman">

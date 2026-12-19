@@ -513,22 +513,291 @@ button:disabled {
     margin-bottom: 1.6rem;
 }
 
-/* Focus accent #2: soft rim glow behind editorial portrait */
-.profile-portrait-frame {
+/* Interactive 3D Hanging Lanyard ID Card */
+.lanyard-stage {
     position: relative;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--bg-surface);
-    border: 1px solid var(--line-subtle);
-    box-shadow: 0 0 60px rgba(18, 54, 84, 0.42);
-    aspect-ratio: 4 / 5;
+    width: 100%;
+    max-width: 390px;
+    height: 530px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    perspective: 1100px;
+    user-select: none;
+    touch-action: none;
 }
 
-.profile-portrait-img {
+.lanyard-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+}
+
+.id-card-rig {
+    position: relative;
+    top: 102px;
+    width: 286px;
+    height: 412px;
+    cursor: grab;
+    z-index: 3;
+    transform-origin: 50% 0%;
+    will-change: transform;
+    touch-action: none;
+    -webkit-user-drag: none;
+}
+
+.id-card-rig.is-dragging {
+    cursor: grabbing;
+}
+
+.id-card-3d {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-card-3d.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.id-card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 18px;
+    background: linear-gradient(160deg, #0f1f36 0%, #07101e 58%, #0b1628 100%);
+    border: 1px solid rgba(214, 230, 255, 0.22);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+    padding: 1.05rem 1.05rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.id-card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #0b1729 0%, #060d18 65%, #160c14 100%);
+}
+
+.id-card-slot {
+    width: 48px;
+    height: 10px;
+    border-radius: 999px;
+    background: #040811;
+    border: 1px solid rgba(214, 230, 255, 0.28);
+    margin: 0 auto 0.75rem;
+    flex-shrink: 0;
+}
+
+.id-card-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 20%, rgba(214, 230, 255, 0.14) 0%, rgba(214, 230, 255, 0) 60%);
+    opacity: 0.65;
+    transition: opacity var(--transition-fast);
+}
+
+.id-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+}
+
+.id-brand {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-primary);
+    line-height: 1;
+}
+
+.id-badge-year {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ffd5dd;
+    background: rgba(161, 26, 52, 0.28);
+    border: 1px solid rgba(255, 130, 152, 0.35);
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px;
+}
+
+.id-card-photo-wrap {
+    width: 100%;
+    height: 236px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line-subtle);
+    background: #050a14;
+    flex-shrink: 0;
+}
+
+.id-card-photo {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center top;
+    pointer-events: none;
+}
+
+.id-card-info {
+    margin-top: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 1;
+}
+
+.id-card-fullname {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: var(--ink-primary);
+}
+
+.id-card-role {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--pill-active-bg);
+}
+
+.id-card-foot {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--line-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+}
+
+.id-serial {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+}
+
+/* Back face content */
+.id-back-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.id-back-heading {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+}
+
+.id-back-text {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-secondary);
+}
+
+.id-back-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--line-subtle);
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.id-back-label {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+}
+
+.id-back-val {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+}
+
+.id-barcode {
+    margin-top: auto;
+    height: 30px;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 4px;
+    opacity: 0.78;
+}
+
+.id-barcode span {
+    background: var(--ink-primary);
+    width: 3px;
+    border-radius: 1px;
+}
+
+.id-barcode span:nth-child(2n) {
+    width: 6px;
+}
+
+.id-barcode span:nth-child(3n) {
+    width: 2px;
+}
+
+.id-back-serial {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+}
+
+.lanyard-controls {
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.lanyard-hint {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    line-height: 1.4;
+}
+
+.btn-flip-card {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-flip-card:hover {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-ink);
 }
 
 .profile-stats {
@@ -1932,9 +2201,14 @@ button:disabled {
     .btn-submit,
     .project-slot-live,
     .slot-screenshot,
-    .slot-cta-arrow {
+    .slot-cta-arrow,
+    .id-card-3d {
         transition: none;
         transform: none;
+    }
+
+    .id-card-3d.is-flipped {
+        transform: rotateY(180deg);
     }
 }
 
